@@ -1,10 +1,15 @@
 
-
 import pygame
 import os
 import traceback
 
-print("INICIANDO TESTE DE AUDIO...")
+print("Iniciando TESTE DE AUDIO...")
+
+def tocar_som(som, nome):
+    print(f"TOCANDO {nome}...")
+    canal = som.play()
+    pygame.time.wait(3000)
+    return canal
 
 try:
     pygame.mixer.pre_init(
@@ -44,13 +49,8 @@ try:
 
     print("Os dois arquivos foram carregados!")
 
-    print("TOCANDO MOTOR...")
-    canal = motor.play()
-    pygame.time.wait(3000)
-
-    print("TOCANDO COLISAO...")
-    canal = colisao.play()
-    pygame.time.wait(3000)
+    tocar_som(motor, "MOTOR")
+    tocar_som(colisao, "COLISAO")
 
     print("TESTE FINALIZADO!")
 
